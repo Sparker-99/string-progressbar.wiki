@@ -7,12 +7,12 @@ So `string-progressbar` can be animated in cli. You will require an additional p
 
 ``` js
 const diff = require('ansi-diff-stream')();
-const strprogressbar = require('string-progressbar');
+const { splitBar } = require('string-progressbar');
 
 let cr = 0;
 
 var int = setInterval(function () {
-    let value = strprogressbar(100, cr++, size = 100, line = "=", slider = 'x');
+    let value = splitBar(100, cr++, size = 100, line = "=", slider = 'x');
 
     diff.write(value[0] + " [" + value[1].toFixed(1) + "%]")
 
